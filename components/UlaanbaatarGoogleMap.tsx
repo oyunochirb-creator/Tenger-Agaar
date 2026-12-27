@@ -519,8 +519,8 @@ export function UlaanbaatarGoogleMap({
         </p>
         <p className="text-xs text-on-surface-variant dark:text-slate-400 max-w-sm">
           {lang === 'mn'
-            ? 'VITE_GOOGLE_MAPS_API_KEY тохиргоог шалгаад хуудсаа шинэчилнэ үү.'
-            : 'Check the VITE_GOOGLE_MAPS_API_KEY secret and reload the page.'}
+            ? 'GOOGLE_MAPS_API_KEY (эсвэл Config төрлөөр VITE_GOOGLE_MAPS_API_KEY) тохиргоог шалгаад хуудсаа шинэчилнэ үү.'
+            : 'Check GOOGLE_MAPS_API_KEY (or VITE_GOOGLE_MAPS_API_KEY as Config) and reload the page.'}
         </p>
       </div>
     );

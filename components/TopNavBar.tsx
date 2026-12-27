@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import { APP_ASSETS } from '@/lib/assets';
 import type { LangCode, ViewId } from '@/lib/weather-data';
+import { PushNotifyButton } from './PushNotifyButton';
 import { TengerLogo } from './TengerLogo';
 
 interface TopNavBarProps {
@@ -93,8 +94,9 @@ export function TopNavBar({
             })}
           </nav>
 
-          {/* Zone 3: 1 Primary Action (Profile & Vibe) */}
-          <div className="flex items-center shrink-0">
+          {/* Zone 3: Notification Button + Primary Action (Profile & Vibe) */}
+          <div className="flex items-center gap-2.5 shrink-0">
+            <PushNotifyButton variant="desktop" />
             <button
               type="button"
               onClick={() => onSelectView('profile')}
@@ -170,6 +172,9 @@ export function TopNavBar({
           </div>
         </div>
       </header>
+
+      {/* Mobile Web Push Notification Action Bar (non-sticky to preserve viewport space) */}
+      <PushNotifyButton variant="mobile" />
 
       {/* Mobile Fixed Bottom Navigation Bar (Natural Thumb Zone + Safe Area) */}
       <nav

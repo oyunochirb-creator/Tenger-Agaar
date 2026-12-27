@@ -208,6 +208,30 @@ export function TengerApp({ mapsApiKey = '' }: TengerAppProps) {
     }
   }, []);
 
+  const readApiError = useCallback(async (response: Response) => {
+    try {
+      const text = (await response.text()).trim();
+      if (!text) return `HTTP ${response.status}`;
+      try {
+        const parsed = JSON.parse(text) as { error?: unknown; message?: unknown };
+        const detail =
+          typeof parsed.error === 'string'
+            ? parsed.error
+            : typeof parsed.message === 'string'
+              ? parsed.message
+              : '';
+        if (detail) {
+          return `HTTP ${response.status} — ${detail.slice(0, 140)}`;
+        }
+      } catch {
+        // Non-JSON response body (e.g. HTML or plain text from proxy/host)
+      }
+      return `HTTP ${response.status}`;
+    } catch {
+      return `HTTP ${response.status}`;
+    }
+  }, []);
+
   const fetchAir = useCallback(async () => {
     setIsAirLoading(true);
     setAirError(null);
@@ -215,7 +239,7 @@ export function TengerApp({ mapsApiKey = '' }: TengerAppProps) {
     try {
       const response = await fetch('/api/air', { cache: 'no-store' });
       if (!response.ok) {
-        throw new Error(`HTTP ${response.status}`);
+        throw new Error(await readApiError(response));
       }
       const data = (await response.json()) as AirApiResponse;
       setAirData(data);
@@ -226,7 +250,7 @@ export function TengerApp({ mapsApiKey = '' }: TengerAppProps) {
     } finally {
       setIsAirLoading(false);
     }
-  }, [fetchWeather]);
+  }, [fetchWeather, readApiError]);
 
   useEffect(() => {
     let active = true;
@@ -234,7 +258,7 @@ export function TengerApp({ mapsApiKey = '' }: TengerAppProps) {
       try {
         const response = await fetch('/api/air', { cache: 'no-store' });
         if (!response.ok) {
-          throw new Error(`HTTP ${response.status}`);
+          throw new Error(await readApiError(response));
         }
         const data = (await response.json()) as AirApiResponse;
         if (active) {
@@ -270,7 +294,7 @@ export function TengerApp({ mapsApiKey = '' }: TengerAppProps) {
     return () => {
       active = false;
     };
-  }, []);
+  }, [readApiError]);
 
   useEffect(() => {
     let active = true;

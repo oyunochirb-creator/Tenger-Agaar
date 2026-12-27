@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192" width="192" height="192">
+  <defs>
+    <linearGradient id="tengerBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0ea5e9" />
+      <stop offset="50%" stop-color="#2563eb" />
+      <stop offset="100%" stop-color="#1e3a8a" />
+    </linearGradient>
+    <linearGradient id="sunGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fde047" />
+      <stop offset="100%" stop-color="#f97316" />
+    </linearGradient>
+  </defs>
+  <rect width="192" height="192" rx="44" fill="url(#tengerBg)" />
+  <circle cx="116" cy="72" r="28" fill="url(#sunGrad)" />
+  <path
+    d="M54 126h78a22 22 0 0 0 3.2-43.76A30 30 0 0 0 79.4 72.1 26 26 0 0 0 54 126Z"
+    fill="#ffffff"
+    fill-opacity="0.96"
+  />
+  <path
+    d="M66 146h60"
+    stroke="#bae6fd"
+    stroke-width="8"
+    stroke-linecap="round"
+    stroke-opacity="0.9"
+  />
+</svg>

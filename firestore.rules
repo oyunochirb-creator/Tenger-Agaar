@@ -261,5 +261,29 @@ service cloud.firestore {
         incoming().createdAt == request.time;
       allow update, delete: if false;
     }
+
+    function isValidPushSub(data) {
+      return data.keys().hasAll(['endpoint', 'p256dh', 'auth', 'createdAt']) &&
+        data.keys().hasOnly(['endpoint', 'p256dh', 'auth', 'createdAt']) &&
+        data.endpoint is string &&
+        data.endpoint.size() > 0 &&
+        data.endpoint.size() < 1000 &&
+        data.endpoint.matches('^(https://fcm\\.googleapis\\.com/|https://web\\.push\\.apple\\.com/|https://updates\\.push\\.services\\.mozilla\\.com/|https://[a-zA-Z0-9-]+\\.notify\\.windows\\.com/).*') &&
+        data.p256dh is string &&
+        data.p256dh.size() > 0 &&
+        data.p256dh.size() < 200 &&
+        data.auth is string &&
+        data.auth.size() > 0 &&
+        data.auth.size() < 100 &&
+        data.createdAt == request.time;
+    }
+
+    // Web Push notification subscriptions (append-only, strict endpoint allowlist)
+    match /pushSubs/{subId} {
+      allow get: if isValidId(subId);
+      allow list: if true;
+      allow create: if isValidId(subId) && isValidPushSub(incoming());
+      allow update, delete: if false;
+    }
   }
 }

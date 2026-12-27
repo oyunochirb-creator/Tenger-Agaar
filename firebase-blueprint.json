@@ -283,6 +283,35 @@
         }
       },
       "required": ["text", "avgAqi", "level", "model", "createdBy", "createdAt"]
+    },
+    "PushSubscription": {
+      "title": "PushSubscription",
+      "description": "Web Push subscription keyed by SHA-256 hex digest of the endpoint URL.",
+      "type": "object",
+      "properties": {
+        "endpoint": {
+          "type": "string",
+          "maxLength": 999,
+          "pattern": "^(https://fcm\\.googleapis\\.com/|https://web\\.push\\.apple\\.com/|https://updates\\.push\\.services\\.mozilla\\.com/|https://[a-zA-Z0-9-]+\\.notify\\.windows\\.com/).*",
+          "description": "Browser push service endpoint URL."
+        },
+        "p256dh": {
+          "type": "string",
+          "maxLength": 199,
+          "description": "Base64URL-encoded P-256 ECDH public key."
+        },
+        "auth": {
+          "type": "string",
+          "maxLength": 99,
+          "description": "Base64URL-encoded authentication secret."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation serverTimestamp."
+        }
+      },
+      "required": ["endpoint", "p256dh", "auth", "createdAt"]
     }
   },
   "firestore": {
@@ -315,6 +344,12 @@
         "$ref": "#/entities/AiExplanation"
       },
       "description": "AI-generated AQI explanations visible in the Admin dashboard."
+    },
+    "/pushSubs/{subId}": {
+      "schema": {
+        "$ref": "#/entities/PushSubscription"
+      },
+      "description": "Append-only Web Push subscriptions keyed by SHA-256 hex of the push endpoint."
     }
   }
 }

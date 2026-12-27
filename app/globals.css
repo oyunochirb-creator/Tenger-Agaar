@@ -56,8 +56,8 @@
   --color-inverse-surface: #2e3034;
   --color-inverse-on-surface: #f0f0f5;
 
-  --font-sans: var(--font-plus-jakarta), system-ui, -apple-system, sans-serif;
-  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
   --font-mongolian: "Noto Sans Mongolian", "Mongolian Baiti", sans-serif;
 }
 
