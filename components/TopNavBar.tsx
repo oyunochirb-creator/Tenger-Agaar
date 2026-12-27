@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import { APP_ASSETS } from '@/lib/assets';
 import type { LangCode, ViewId } from '@/lib/weather-data';
+import { InstallAppButton } from './InstallAppButton';
 import { PushNotifyButton } from './PushNotifyButton';
 import { TengerLogo } from './TengerLogo';
 
@@ -94,8 +95,9 @@ export function TopNavBar({
             })}
           </nav>
 
-          {/* Zone 3: Notification Button + Primary Action (Profile & Vibe) */}
+          {/* Zone 3: Install App + Notification Button + Primary Action (Profile & Vibe) */}
           <div className="flex items-center gap-2.5 shrink-0">
+            <InstallAppButton variant="desktop" lang={lang} />
             <PushNotifyButton variant="desktop" />
             <button
               type="button"
@@ -149,6 +151,7 @@ export function TopNavBar({
           </div>
 
           <div className="flex items-center gap-0.5 shrink-0">
+            <InstallAppButton variant="mobile" lang={lang} />
             <button
               type="button"
               onClick={() => onSelectView('details')}

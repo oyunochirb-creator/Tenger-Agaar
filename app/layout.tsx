@@ -1,10 +1,27 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
+import { PwaRegister } from '@/components/PwaRegister';
 import './globals.css';
+
+export const viewport: Viewport = {
+  themeColor: '#0058bc',
+  width: 'device-width',
+  initialScale: 1,
+};
 
 export const metadata: Metadata = {
   title: 'Tenger Weather — Улаанбаатарын агаарын чанар ба цаг агаарын хяналтын систем',
   description:
     'Улаанбаатар болон Монгол Улсын цаг агаарын урьдчилсан мэдээ, агаарын чанарын индекс (AQI), бодит газрын зураг болон эрүүл мэндийн зөвлөмжийн нэгдсэн систем.',
+  manifest: '/manifest.webmanifest',
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: 'default',
+    title: 'Агаар',
+  },
+  icons: {
+    icon: '/icon-512.png',
+    apple: '/icon-512.png',
+  },
   openGraph: {
     title: 'Tenger Weather — Агаарын чанар ба цаг агаарын систем',
     description:
@@ -38,6 +55,7 @@ export default function RootLayout({
         />
       </head>
       <body suppressHydrationWarning className="min-h-screen antialiased selection:bg-primary selection:text-on-primary">
+        <PwaRegister />
         {children}
       </body>
     </html>
