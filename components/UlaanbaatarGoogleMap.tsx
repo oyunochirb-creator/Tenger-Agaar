@@ -8,10 +8,12 @@ import {
   Map as GoogleMap,
   useAdvancedMarkerRef,
   useMap,
+  type MapMouseEvent,
 } from '@vis.gl/react-google-maps';
 import { MapPin, Navigation, Wind } from 'lucide-react';
 import { getAqiMeta, type LiveAirStation } from '@/lib/aqi';
 import {
+  estimateAqiAtPoint,
   findNearestStation,
   UB_CENTER,
   UB_DISTRICT_BOUNDS,
@@ -23,6 +25,7 @@ import {
   type LangCode,
   type TempUnit,
 } from '@/lib/weather-data';
+import { ClickedPointMarker } from './ClickedPointMarker';
 
 export type UbMapLayerMode = 'aqi' | 'temp' | 'wind';
 
@@ -484,16 +487,24 @@ export function UlaanbaatarGoogleMap({
 }: UlaanbaatarGoogleMapProps) {
   const [openStationId, setOpenStationId] = useState<string | null>(null);
   const [openUserInfo, setOpenUserInfo] = useState(false);
+  const [clickedPoint, setClickedPoint] = useState<LatLngPoint | null>(null);
+  const [openClickedInfo, setOpenClickedInfo] = useState(false);
 
   const nearestToUser = useMemo(() => {
     if (!userLocation) return null;
     return findNearestStation(userLocation, stations);
   }, [userLocation, stations]);
 
+  const clickedEstimate = useMemo(() => {
+    if (!clickedPoint) return null;
+    return estimateAqiAtPoint(clickedPoint, stations);
+  }, [clickedPoint, stations]);
+
   const handleSelectStationMarker = useCallback(
     (station: LiveAirStation) => {
       onSelectStation(station.id);
       setOpenUserInfo(false);
+      setOpenClickedInfo(false);
       setOpenStationId(station.id);
     },
     [onSelectStation]
@@ -501,6 +512,25 @@ export function UlaanbaatarGoogleMap({
 
   const handleCloseInfo = useCallback(() => {
     setOpenStationId(null);
+  }, []);
+
+  const handleMapClick = useCallback((event: MapMouseEvent) => {
+    const latLng = event.detail.latLng;
+    if (!latLng) {
+      setOpenStationId(null);
+      setOpenUserInfo(false);
+      setOpenClickedInfo(false);
+      return;
+    }
+    setOpenStationId(null);
+    setOpenUserInfo(false);
+    setClickedPoint({ lat: latLng.lat, lng: latLng.lng });
+    setOpenClickedInfo(true);
+  }, []);
+
+  const handleClearClickedPoint = useCallback(() => {
+    setOpenClickedInfo(false);
+    setClickedPoint(null);
   }, []);
 
   if (!apiKey) {
@@ -546,10 +576,7 @@ export function UlaanbaatarGoogleMap({
           fullscreenControl={true}
           zoomControl={true}
           internalUsageAttributionIds={GMP_ATTRIBUTION_IDS}
-          onClick={() => {
-            setOpenStationId(null);
-            setOpenUserInfo(false);
-          }}
+          onClick={handleMapClick}
           className="w-full h-full"
         >
           <MapViewportController
@@ -590,9 +617,27 @@ export function UlaanbaatarGoogleMap({
               isOpen={openUserInfo}
               onToggleOpen={() => {
                 setOpenStationId(null);
+                setOpenClickedInfo(false);
                 setOpenUserInfo((prev) => !prev);
               }}
               onCloseInfo={() => setOpenUserInfo(false)}
+            />
+          )}
+
+          {clickedPoint && clickedEstimate && (
+            <ClickedPointMarker
+              position={clickedPoint}
+              estimate={clickedEstimate}
+              colors={aqiPinColors(clickedEstimate.aqi)}
+              lang={lang}
+              isOpen={openClickedInfo}
+              onToggleOpen={() => {
+                setOpenStationId(null);
+                setOpenUserInfo(false);
+                setOpenClickedInfo((prev) => !prev);
+              }}
+              onCloseInfo={() => setOpenClickedInfo(false)}
+              onClearPin={handleClearClickedPoint}
             />
           )}
         </GoogleMap>

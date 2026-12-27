@@ -184,8 +184,8 @@ export function MapView({
               </h1>
               <p className="hidden sm:block text-xs text-on-surface-variant dark:text-slate-400">
                 {lang === 'mn'
-                  ? `${stations.length} станц · Температур, агаарын бохирдол, салхи`
-                  : `${stations.length} stations · Temp, Air Pollution & Wind`}
+                  ? `${stations.length} станц · Дурын цэгт дарж бохирдол шалгана уу`
+                  : `${stations.length} stations · Tap anywhere on the map to check air pollution`}
               </p>
             </div>
           </div>
